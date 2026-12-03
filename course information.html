@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Course Information Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #faf5ff;
+            color: #493957;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(120deg, #76539a, #c99bd8);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        header h1 {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            font-size: 17px;
+            color: #f5eaff;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background: white;
+            padding: 18px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 4px 15px #e8d9ef;
+        }
+
+        nav a {
+            color: #805a9e;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 0 18px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d17eae;
+        }
+
+        /* HERO */
+        .hero {
+            width: 90%;
+            margin: 35px auto;
+            padding: 55px 25px;
+            text-align: center;
+            border-radius: 25px;
+            background: linear-gradient(120deg, #eadcf8, #fce5f0);
+        }
+
+        .hero h2 {
+            font-size: 34px;
+            color: #805a9e;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #76647e;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 28px;
+            background: #966bb2;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #c17ba9;
+            transform: translateY(-4px);
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            width: 90%;
+            margin: 45px auto;
+        }
+
+        section h2 {
+            color: #805a9e;
+            font-size: 28px;
+            margin-bottom: 22px;
+        }
+
+        /* COURSE CARDS */
+        .course-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 27px;
+            flex: 1;
+            min-width: 220px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px #e9dcef;
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px #ddc7e9;
+        }
+
+        .course-card h3 {
+            color: #b078b9;
+            margin-bottom: 12px;
+        }
+
+        .course-card p {
+            line-height: 1.7;
+            color: #74677d;
+        }
+
+        /* LISTS */
+        .list-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px #e9dcef;
+            line-height: 2;
+        }
+
+        ul, ol {
+            padding-left: 30px;
+        }
+
+        li {
+            padding-left: 5px;
+        }
+
+        li::marker {
+            color: #aa79bd;
+        }
+
+        /* TABLE */
+        .table-box {
+            overflow-x: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px #e9dcef;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th {
+            background: #9670b1;
+            color: white;
+            padding: 16px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eadcf0;
+        }
+
+        tr:hover {
+            background: #faf0ff;
+        }
+
+        /* RESOURCES */
+        .resources {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 6px 20px #e9dcef;
+            line-height: 2.2;
+        }
+
+        .resources a {
+            color: #a36bb3;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .resources a:hover {
+            color: #d17eae;
+            text-decoration: underline;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #76558e;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+            line-height: 2;
+            margin-top: 55px;
+        }
+
+        footer a {
+            color: #f8d9ef;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 29px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .hero h2 {
+                font-size: 27px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>✦ Course Information Portal ✦</h1>
+        <p>Explore • Learn • Grow • Succeed</p>
+    </header>
+
+    <!-- NAVIGATION LINKS -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#syllabus">Syllabus</a>
+        <a href="#fees">Fee Structure</a>
+        <a href="#resources">Resources</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <h2>Find Your Perfect Course! ♡</h2>
+
+        <p>
+            Discover exciting learning opportunities,
+            explore our academic programs and build
+            the skills needed for a successful future.
+        </p>
+
+        <a href="#courses" class="btn">Explore Courses ✨</a>
+    </section>
+
+    <!-- AVAILABLE COURSES -->
+    <section id="courses">
+        <h2>Our Popular Courses 🌸</h2>
+
+        <div class="course-container">
+
+            <div class="course-card">
+                <h3>💻 Computer Science</h3>
+                <p>
+                    Learn programming, software development,
+                    algorithms and database management.
+                </p>
+            </div>
+
+            <div class="course-card">
+                <h3>🔐 Cybersecurity</h3>
+                <p>
+                    Explore ethical hacking, network security
+                    and digital protection.
+                </p>
+            </div>
+
+            <div class="course-card">
+                <h3>🤖 Artificial Intelligence</h3>
+                <p>
+                    Study machine learning, automation
+                    and intelligent computer systems.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ORDERED AND UNORDERED LISTS -->
+    <section id="syllabus">
+        <h2>Course Syllabus 📚</h2>
+
+        <div class="list-box">
+
+            <h3>Subjects Included:</h3>
+
+            <!-- Unordered List -->
+            <ul>
+                <li>Programming Fundamentals</li>
+                <li>Web Development</li>
+                <li>Database Management</li>
+                <li>Computer Networks</li>
+            </ul>
+
+            <br>
+
+            <h3>Learning Modules:</h3>
+
+            <!-- Ordered List with Nested Lists -->
+            <ol>
+                <li>
+                    Programming
+                    <ul>
+                        <li>C Programming</li>
+                        <li>C++ Programming</li>
+                        <li>Python Programming</li>
+                    </ul>
+                </li>
+
+                <li>
+                    Web Development
+                    <ul>
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </li>
+
+                <li>
+                    Advanced Technologies
+                    <ul>
+                        <li>Artificial Intelligence</li>
+                        <li>Cybersecurity</li>
+                        <li>Cloud Computing</li>
+                    </ul>
+                </li>
+            </ol>
+
+        </div>
+    </section>
+
+    <!-- COURSE FEE TABLE -->
+    <section id="fees">
+        <h2>Course Details & Fee Structure 💜</h2>
+
+        <div class="table-box">
+
+            <table>
+
+                <tr>
+                    <th>Course Name</th>
+                    <th>Duration</th>
+                    <th>Mode</th>
+                    <th>Fees</th>
+                </tr>
+
+                <tr>
+                    <td>Computer Science</td>
+                    <td>4 Years</td>
+                    <td>Full Time</td>
+                    <td>₹1,50,000/year</td>
+                </tr>
+
+                <tr>
+                    <td>Cybersecurity</td>
+                    <td>4 Years</td>
+                    <td>Full Time</td>
+                    <td>₹1,60,000/year</td>
+                </tr>
+
+                <tr>
+                    <td>Artificial Intelligence</td>
+                    <td>4 Years</td>
+                    <td>Full Time</td>
+                    <td>₹1,70,000/year</td>
+                </tr>
+
+            </table>
+
+        </div>
+    </section>
+
+    <!-- HYPERLINKS -->
+    <section id="resources">
+        <h2>Useful Learning Resources 🔗</h2>
+
+        <div class="resources">
+
+            <p>
+                🌐 Learn HTML:
+                <a href="https://www.w3schools.com/html/"
+                   target="_blank">W3Schools HTML Tutorial</a>
+            </p>
+
+            <p>
+                💻 Learn Programming:
+                <a href="https://www.geeksforgeeks.org/"
+                   target="_blank">GeeksforGeeks</a>
+            </p>
+
+            <p>
+                📖 Learn Computer Science:
+                <a href="https://www.freecodecamp.org/"
+                   target="_blank">freeCodeCamp</a>
+            </p>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>Course Information Portal ♡</h3>
+
+        <p>Knowledge is the key to success.</p>
+
+        <p>
+            Contact:
+            <a href="mailto:hargunpreet082008@gmail.com">
+                hargunpreet082008@gmail.com
+            </a>
+        </p>
+
+        <p>© 2026 All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
