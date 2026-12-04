@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Character Encoding -->
+    <meta charset="UTF-8">
+
+    <!-- Responsive Design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+          content="Explore undergraduate college courses in Computer Science, Information Technology, Business and Design. Discover course details, subjects and learning opportunities.">
+
+    <meta name="keywords"
+          content="college courses, computer science, BTech, BCA, BBA, online courses, university">
+
+    <meta name="author" content="College Course Portal">
+
+    <meta name="robots" content="index, follow">
+
+    <!-- Page Title -->
+    <title>CourseHub | Explore College Courses</title>
+
+    <!-- Favicon -->
+    <link rel="icon"
+          href="https://cdn-icons-png.flaticon.com/512/2997/2997328.png"
+          type="image/png">
+
+    <!-- CSS Styling -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f3fb;
+            color: #292443;
+            line-height: 1.7;
+        }
+
+        header {
+            background: linear-gradient(135deg, #211b45, #7257a8);
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        header h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            font-size: 17px;
+        }
+
+        nav {
+            background: #30275b;
+            padding: 16px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 18px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #d8c7ff;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1150px;
+            margin: 35px auto;
+        }
+
+        section, article, aside {
+            background: white;
+            padding: 28px;
+            margin-bottom: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 15px rgba(40, 30, 80, 0.08);
+        }
+
+        h2 {
+            color: #59458d;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            color: #7157a8;
+            margin-bottom: 8px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 25px;
+            background: linear-gradient(135deg, #e7ddfa, #f6edff);
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            background: #f8f5ff;
+            border: 1px solid #e2d8f5;
+            border-radius: 12px;
+            padding: 22px;
+            transition: 0.3s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 18px rgba(70, 50, 110, 0.15);
+        }
+
+        .course-card a {
+            color: #60478f;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .course-card a:hover {
+            text-decoration: underline;
+        }
+
+        ul {
+            padding-left: 25px;
+        }
+
+        .admission {
+            background: #eee8fa;
+            text-align: center;
+        }
+
+        .admission a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 25px;
+            background: #60478f;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        footer {
+            background: #211b45;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer a {
+            color: #d8c7ff;
+        }
+
+        @media(max-width: 600px) {
+            header h1 {
+                font-size: 30px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 5px 8px;
+            }
+
+            .container {
+                width: 94%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Semantic Header -->
+    <header>
+        <h1>CourseHub</h1>
+        <p>Discover Your Future. Choose Your Course.</p>
+    </header>
+
+    <!-- Navigation -->
+    <nav aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#about">About Us</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#admission">Admissions</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <h2>Welcome to CourseHub</h2>
+            <p>
+                Explore a wide range of undergraduate programs designed
+                to develop your knowledge, creativity and professional skills.
+                Find the right course and take the first step towards your future.
+            </p>
+        </section>
+
+        <!-- Courses Section -->
+        <section id="courses">
+            <h2>Our Popular Courses</h2>
+
+            <div class="course-grid">
+
+                <article class="course-card">
+                    <h3>B.Tech Computer Science</h3>
+                    <p>
+                        Learn programming, algorithms, artificial intelligence
+                        and modern computing technologies.
+                    </p>
+                    <p><strong>Duration:</strong> 4 Years</p>
+                    <a href="#admission">Explore Course</a>
+                </article>
+
+                <article class="course-card">
+                    <h3>Bachelor of Computer Applications</h3>
+                    <p>
+                        Develop skills in software development,
+                        databases and web technologies.
+                    </p>
+                    <p><strong>Duration:</strong> 3 Years</p>
+                    <a href="#admission">Explore Course</a>
+                </article>
+
+                <article class="course-card">
+                    <h3>Bachelor of Business Administration</h3>
+                    <p>
+                        Study management, marketing, finance
+                        and entrepreneurship.
+                    </p>
+                    <p><strong>Duration:</strong> 3 Years</p>
+                    <a href="#admission">Explore Course</a>
+                </article>
+
+                <article class="course-card">
+                    <h3>Bachelor of Design</h3>
+                    <p>
+                        Explore graphic design, creativity,
+                        visual communication and digital design.
+                    </p>
+                    <p><strong>Duration:</strong> 4 Years</p>
+                    <a href="#admission">Explore Course</a>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About Our College</h2>
+
+            <p>
+                CourseHub is an educational platform designed to help
+                students explore academic opportunities and make
+                informed decisions about their education.
+            </p>
+
+            <p>
+                Our courses focus on practical learning, academic
+                excellence and career development.
+            </p>
+        </section>
+
+        <!-- Benefits Section -->
+        <section id="benefits">
+            <h2>Why Choose Our Courses?</h2>
+
+            <ul>
+                <li>Industry-oriented curriculum</li>
+                <li>Experienced faculty members</li>
+                <li>Practical and project-based learning</li>
+                <li>Modern laboratories and facilities</li>
+                <li>Career guidance and placement support</li>
+            </ul>
+        </section>
+
+        <!-- Aside Section -->
+        <aside>
+            <h2>Important Information</h2>
+            <p>
+                Students should check the eligibility criteria,
+                admission requirements and course details before applying.
+            </p>
+        </aside>
+
+        <!-- Admission Section -->
+        <section id="admission" class="admission">
+            <h2>Start Your Academic Journey</h2>
+
+            <p>
+                Explore your interests and choose a course
+                that matches your career goals.
+            </p>
+
+            <a href="mailto:admissions@example.com">
+                Contact Admissions
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Semantic Footer -->
+    <footer>
+        <p>&copy; 2026 CourseHub. All Rights Reserved.</p>
+        <p>Learn Today, Build Tomorrow.</p>
+    </footer>
+
+</body>
+</html>

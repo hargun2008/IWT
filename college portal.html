@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudentConnect | Accessible College Portal</title>
+
+    <meta name="description"
+          content="An accessible college student portal for academic information, announcements, student queries and feedback.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f2fa;
+            color: #292443;
+            line-height: 1.7;
+        }
+
+        /* Skip Navigation Link */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 10px;
+            background: white;
+            color: #211b45;
+            padding: 12px;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+        }
+
+        /* Header */
+        header {
+            background: #211b45;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 26px;
+        }
+
+        header span {
+            color: #d5c5ff;
+        }
+
+        .profile {
+            background: #403568;
+            padding: 10px 16px;
+            border-radius: 25px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #30275b;
+            padding: 15px 6%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 5px;
+        }
+
+        nav a:hover {
+            color: #e0d5ff;
+            text-decoration: underline;
+        }
+
+        /* Keyboard Focus */
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #e0aaff;
+            outline-offset: 4px;
+        }
+
+        /* Main Content */
+        main {
+            width: 88%;
+            max-width: 1150px;
+            margin: 30px auto;
+        }
+
+        section {
+            margin-bottom: 30px;
+            scroll-margin-top: 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #45346f, #8065b5);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 28px;
+        }
+
+        .welcome h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 23px;
+            color: #403568;
+            margin-bottom: 17px;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            box-shadow: 0 4px 14px rgba(40, 30, 80, 0.08);
+        }
+
+        .card h3 {
+            color: #59458d;
+            margin-bottom: 8px;
+        }
+
+        .number {
+            font-size: 25px;
+            font-weight: bold;
+            color: #30275b;
+        }
+
+        /* Images */
+        .portal-image {
+            display: block;
+            width: 100%;
+            max-width: 350px;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        /* Announcements */
+        .notice {
+            background: white;
+            padding: 20px;
+            border-left: 5px solid #8066bd;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .notice h3 {
+            color: #51418c;
+        }
+
+        /* Forms */
+        .form-box {
+            background: white;
+            padding: 28px;
+            border-radius: 13px;
+            box-shadow: 0 4px 14px rgba(40, 30, 80, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .hint {
+            font-size: 13px;
+            color: #625b70;
+            margin-top: 5px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #8d84a1;
+            border-radius: 7px;
+            font-size: 16px;
+            font-family: inherit;
+            background: white;
+            color: #292443;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: #51418c;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #30275b;
+        }
+
+        /* Feedback Messages */
+        .message {
+            display: none;
+            background: #e1f3e7;
+            color: #174d2c;
+            padding: 14px;
+            border-radius: 7px;
+            margin-top: 15px;
+            border: 1px solid #83b994;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: #211b45;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Responsive Design */
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            nav {
+                gap: 12px;
+                justify-content: center;
+            }
+
+            main {
+                width: 93%;
+            }
+
+            .welcome h2 {
+                font-size: 23px;
+            }
+        }
+
+        /* Reduced Motion Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Skip Link for Keyboard Users -->
+    <a href="#main-content" class="skip-link">
+        Skip to main content
+    </a>
+
+    <!-- Semantic Header -->
+    <header>
+        <h1>Student<span>Connect</span></h1>
+
+        <div class="profile" aria-label="Logged in as student">
+            Welcome, Student
+        </div>
+    </header>
+
+    <!-- Accessible Navigation -->
+    <nav aria-label="Main navigation">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#academics">Academics</a>
+        <a href="#announcements">Announcements</a>
+        <a href="#query">Student Query</a>
+        <a href="#feedback">Feedback</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content">
+
+        <!-- Dashboard -->
+        <section id="dashboard" aria-labelledby="dashboard-title">
+
+            <div class="welcome">
+                <h2 id="dashboard-title">
+                    Welcome to Your Student Portal!
+                </h2>
+
+                <p>
+                    Manage your academics, view announcements,
+                    submit queries and stay connected with your college.
+                </p>
+
+                <img
+                    class="portal-image"
+                    src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700"
+                    alt="University students walking together on a college campus">
+            </div>
+
+            <h2 class="section-title">Student Dashboard</h2>
+
+            <div class="card-grid">
+
+                <article class="card">
+                    <h3>Enrolled Course</h3>
+                    <p>Bachelor of Technology</p>
+                    <p class="number">CSE</p>
+                </article>
+
+                <article class="card">
+                    <h3>Attendance</h3>
+                    <p>Overall attendance percentage</p>
+                    <p class="number">85%</p>
+                </article>
+
+                <article class="card">
+                    <h3>Assignments</h3>
+                    <p>Pending assignments</p>
+                    <p class="number">03</p>
+                </article>
+
+                <article class="card">
+                    <h3>Current Semester</h3>
+                    <p>Academic semester</p>
+                    <p class="number">Semester 1</p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Academics -->
+        <section id="academics" aria-labelledby="academic-title">
+
+            <h2 class="section-title" id="academic-title">
+                Academic Information
+            </h2>
+
+            <div class="card-grid">
+
+                <article class="card">
+                    <h3>Computer Programming</h3>
+                    <p>Subject Code: CSE101</p>
+                    <p>Faculty: Department Faculty</p>
+
+                    <button type="button"
+                            onclick="showMessage('Computer Programming details opened.')">
+                        View Details
+                    </button>
+                </article>
+
+                <article class="card">
+                    <h3>Mathematics</h3>
+                    <p>Subject Code: MAT101</p>
+                    <p>Faculty: Department Faculty</p>
+
+                    <button type="button"
+                            onclick="showMessage('Mathematics details opened.')">
+                        View Details
+                    </button>
+                </article>
+
+                <article class="card">
+                    <h3>Web Development</h3>
+                    <p>Subject Code: WEB101</p>
+                    <p>Faculty: Department Faculty</p>
+
+                    <button type="button"
+                            onclick="showMessage('Web Development details opened.')">
+                        View Details
+                    </button>
+                </article>
+
+            </div>
+
+            <div id="generalMessage"
+                 class="message"
+                 role="status"
+                 aria-live="polite">
+            </div>
+
+        </section>
+
+        <!-- Announcements -->
+        <section id="announcements"
+                 aria-labelledby="announcement-title">
+
+            <h2 class="section-title" id="announcement-title">
+                Latest Announcements
+            </h2>
+
+            <article class="notice">
+                <h3>Examination Notice</h3>
+                <p>
+                    Students are requested to check the examination timetable.
+                </p>
+            </article>
+
+            <article class="notice">
+                <h3>Assignment Submission</h3>
+                <p>
+                    Submit all pending assignments before the announced deadline.
+                </p>
+            </article>
+
+            <article class="notice">
+                <h3>College Events</h3>
+                <p>
+                    Registrations are open for upcoming college activities.
+                </p>
+            </article>
+
+        </section>
+
+        <!-- Student Query Form -->
+        <section id="query" aria-labelledby="query-title">
+
+            <h2 class="section-title" id="query-title">
+                Submit a Student Query
+            </h2>
+
+            <div class="form-box">
+
+                <form id="queryForm">
+
+                    <div class="form-group">
+                        <label for="studentName">Full Name</label>
+
+                        <input type="text"
+                               id="studentName"
+                               name="studentName"
+                               autocomplete="name"
+                               placeholder="Enter your full name"
+                               required
+                               aria-required="true">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentEmail">Email Address</label>
+
+                        <input type="email"
+                               id="studentEmail"
+                               name="studentEmail"
+                               autocomplete="email"
+                               placeholder="example@email.com"
+                               required
+                               aria-required="true">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="queryType">Select Query Category</label>
+
+                        <select id="queryType"
+                                name="queryType"
+                                required
+                                aria-required="true">
+
+                            <option value="">Choose a category</option>
+                            <option value="academic">Academic</option>
+                            <option value="examination">Examination</option>
+                            <option value="fees">Fees</option>
+                            <option value="technical">Technical Support</option>
+                            <option value="other">Other</option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="queryText">Describe Your Query</label>
+
+                        <textarea id="queryText"
+                                  name="queryText"
+                                  rows="5"
+                                  minlength="10"
+                                  maxlength="500"
+                                  aria-describedby="queryHint"
+                                  placeholder="Write your question here..."
+                                  required></textarea>
+
+                        <p class="hint" id="queryHint">
+                            Enter at least 10 characters. Maximum 500 characters.
+                        </p>
+                    </div>
+
+                    <button type="submit">
+                        Submit Query
+                    </button>
+
+                    <div id="queryMessage"
+                         class="message"
+                         role="status"
+                         aria-live="polite">
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- Feedback Form -->
+        <section id="feedback" aria-labelledby="feedback-title">
+
+            <h2 class="section-title" id="feedback-title">
+                Share Your Feedback
+            </h2>
+
+            <div class="form-box">
+
+                <form id="feedbackForm">
+
+                    <div class="form-group">
+                        <label for="rating">
+                            Rate Your Portal Experience
+                        </label>
+
+                        <select id="rating"
+                                name="rating"
+                                required>
+
+                            <option value="">Choose a rating</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="good">Good</option>
+                            <option value="average">Average</option>
+                            <option value="poor">Poor</option>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">
+                            Your Suggestions
+                        </label>
+
+                        <textarea id="comments"
+                                  name="comments"
+                                  rows="5"
+                                  minlength="5"
+                                  maxlength="500"
+                                  aria-describedby="feedbackHint"
+                                  placeholder="Share your suggestions..."
+                                  required></textarea>
+
+                        <p class="hint" id="feedbackHint">
+                            Enter at least 5 characters.
+                        </p>
+                    </div>
+
+                    <button type="submit">
+                        Send Feedback
+                    </button>
+
+                    <div id="feedbackMessage"
+                         class="message"
+                         role="status"
+                         aria-live="polite">
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Semantic Footer -->
+    <footer>
+        <p><strong>StudentConnect College Portal</strong></p>
+        <p>Making Student Life Easier and Smarter.</p>
+        <p>© 2026 All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Display Academic Messages
+        function showMessage(message) {
+
+            const box = document.getElementById("generalMessage");
+
+            box.textContent = message;
+            box.classList.add("show");
+
+        }
+
+        // Student Query Form
+        document.getElementById("queryForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const message = document.getElementById("queryMessage");
+
+                message.textContent =
+                    "Your query has been submitted successfully!";
+
+                message.classList.add("show");
+
+                this.reset();
+
+            });
+
+        // Feedback Form
+        document.getElementById("feedbackForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const message = document.getElementById("feedbackMessage");
+
+                message.textContent =
+                    "Thank you! Your feedback has been received.";
+
+                message.classList.add("show");
+
+                this.reset();
+
+            });
+
+    </script>
+
+</body>
+</html>

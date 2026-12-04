@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Styling Demonstration</title>
+
+    <!-- INTERNAL CSS -->
+    <style>
+        body {
+            background-color: #f5efff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #7041a6;
+            text-align: center;
+            font-size: 36px;
+        }
+
+        .container {
+            background-color: white;
+            width: 80%;
+            margin: 30px auto;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .heading {
+            color: #c05a9b;
+            font-size: 24px;
+        }
+
+        #special {
+            color: #7041a6;
+            font-weight: bold;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        h2, h3 {
+            font-family: Georgia, serif;
+        }
+
+        a[target] {
+            color: #c05a9b;
+            text-decoration: none;
+        }
+
+        .box {
+            background-color: #eee4ff;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 5px solid #9b70d6;
+        }
+
+        .external-example {
+            color: #7041a6;
+            font-weight: bold;
+        }
+    </style>
+
+    <!-- EXTERNAL CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>CSS Styling Demonstration</h1>
+
+    <div class="container">
+
+        <h2 class="heading">Introduction to CSS</h2>
+
+        <!-- INLINE CSS -->
+        <p style="color: #e05b91; font-size: 18px; font-weight: bold;">
+            This paragraph is styled using Inline CSS.
+        </p>
+
+        <div class="box">
+            <h3>1. CSS Selectors</h3>
+
+            <p>This paragraph uses an Element Selector (p).</p>
+
+            <p class="heading">
+                This paragraph uses a Class Selector (.heading).
+            </p>
+
+            <p id="special">
+                This paragraph uses an ID Selector (#special).
+            </p>
+
+            <a href="https://www.google.com" target="_blank">
+                This link uses an Attribute Selector.
+            </a>
+        </div>
+
+        <div class="box">
+            <h3>2. Colors and Units</h3>
+
+            <p>CSS supports different color formats such as HEX, RGB and named colors.</p>
+
+            <p style="background-color: rgb(230, 210, 255); padding: 10px;">
+                This example uses RGB color and pixel units (px).
+            </p>
+
+            <p style="width: 70%; background-color: #fce4ef; padding: 10px;">
+                This example uses percentage (%) width.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>3. Typography</h3>
+
+            <p style="font-family: Georgia, serif;">
+                This text uses the Georgia font family.
+            </p>
+
+            <p style="font-size: 22px;">
+                This text demonstrates font size.
+            </p>
+
+            <p style="font-weight: bold;">
+                This text demonstrates font weight.
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>4. Text Styling</h3>
+
+            <p style="text-align: center;">This text is center aligned.</p>
+
+            <p style="text-decoration: underline;">
+                This text is underlined.
+            </p>
+
+            <p style="text-transform: uppercase;">
+                this text is transformed into uppercase.
+            </p>
+
+            <p style="letter-spacing: 3px;">
+                Letter Spacing Example
+            </p>
+        </div>
+
+        <div class="box">
+            <h3>5. External CSS</h3>
+            <p class="external-example">
+                This text is styled using an external CSS file.
+            </p>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,515 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudentConnect | College Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f2fa;
+            color: #292443;
+        }
+
+        /* Header */
+        header {
+            background: #211b45;
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 25px;
+        }
+
+        header span {
+            color: #c5b1ff;
+        }
+
+        .profile {
+            background: #403568;
+            padding: 10px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+        }
+
+        /* Navigation */
+        nav {
+            background: #30275b;
+            padding: 15px 6%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #d5c5ff;
+        }
+
+        /* Main Content */
+        .container {
+            width: 88%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #45346f, #8b70c5);
+            color: white;
+            padding: 35px;
+            border-radius: 16px;
+            margin-bottom: 28px;
+        }
+
+        .welcome h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #eee8ff;
+        }
+
+        /* Section Styling */
+        section {
+            margin-bottom: 30px;
+            scroll-margin-top: 75px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            color: #403568;
+            margin-bottom: 17px;
+        }
+
+        /* Dashboard Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            box-shadow: 0 4px 14px rgba(40, 30, 80, 0.07);
+        }
+
+        .card h3 {
+            color: #6752a0;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #696477;
+        }
+
+        .number {
+            font-size: 27px;
+            font-weight: bold;
+            color: #30275b;
+            margin-top: 8px;
+        }
+
+        /* Buttons */
+        button {
+            border: none;
+            padding: 11px 18px;
+            background: #60478f;
+            color: white;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        button:hover {
+            background: #403568;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 3px solid #a58be8;
+            outline-offset: 3px;
+        }
+
+        /* Announcements */
+        .notice {
+            background: white;
+            padding: 18px;
+            border-left: 5px solid #8066bd;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .notice h3 {
+            color: #51418c;
+            margin-bottom: 5px;
+        }
+
+        /* Forms */
+        .form-box {
+            background: white;
+            padding: 27px;
+            border-radius: 13px;
+            box-shadow: 0 4px 14px rgba(40, 30, 80, 0.07);
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5cce7;
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #8066bd;
+        }
+
+        /* Feedback Message */
+        .message {
+            display: none;
+            margin-top: 15px;
+            padding: 13px;
+            border-radius: 7px;
+            background: #e4f5e9;
+            color: #24643a;
+            font-size: 14px;
+        }
+
+        .message.show {
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            background: #211b45;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 16px;
+            }
+
+            .container {
+                width: 93%;
+            }
+
+            .welcome h2 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header>
+        <h1>Student<span>Connect</span></h1>
+        <div class="profile">👤 Welcome, Student</div>
+    </header>
+
+    <!-- Navigation Menu -->
+    <nav aria-label="Main navigation">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#academics">Academics</a>
+        <a href="#announcements">Announcements</a>
+        <a href="#query">Student Query</a>
+        <a href="#feedback">Feedback</a>
+    </nav>
+
+    <main class="container">
+
+        <!-- Welcome Section -->
+        <section id="dashboard">
+            <div class="welcome">
+                <h2>Welcome to Your Student Portal!</h2>
+                <p>
+                    Manage your academics, view important notices,
+                    submit queries and stay connected with your college.
+                </p>
+            </div>
+
+            <h2 class="section-title">Your Dashboard</h2>
+
+            <div class="card-grid">
+
+                <article class="card">
+                    <h3>📚 Enrolled Course</h3>
+                    <p>Bachelor of Technology</p>
+                    <div class="number">CSE</div>
+                </article>
+
+                <article class="card">
+                    <h3>📅 Attendance</h3>
+                    <p>Overall attendance</p>
+                    <div class="number">85%</div>
+                </article>
+
+                <article class="card">
+                    <h3>📝 Assignments</h3>
+                    <p>Pending assignments</p>
+                    <div class="number">03</div>
+                </article>
+
+                <article class="card">
+                    <h3>🎓 Semester</h3>
+                    <p>Current academic semester</p>
+                    <div class="number">Semester 1</div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Academics Section -->
+        <section id="academics">
+            <h2 class="section-title">Academic Information</h2>
+
+            <div class="card-grid">
+
+                <article class="card">
+                    <h3>Computer Programming</h3>
+                    <p>Subject Code: CSE101</p>
+                    <p>Faculty: Department Faculty</p>
+                    <button onclick="showMessage('Academic details opened successfully.')">
+                        View Details
+                    </button>
+                </article>
+
+                <article class="card">
+                    <h3>Mathematics</h3>
+                    <p>Subject Code: MAT101</p>
+                    <p>Faculty: Department Faculty</p>
+                    <button onclick="showMessage('Mathematics details opened successfully.')">
+                        View Details
+                    </button>
+                </article>
+
+                <article class="card">
+                    <h3>Web Development</h3>
+                    <p>Subject Code: WEB101</p>
+                    <p>Faculty: Department Faculty</p>
+                    <button onclick="showMessage('Web Development details opened successfully.')">
+                        View Details
+                    </button>
+                </article>
+
+            </div>
+
+            <div id="generalMessage" class="message" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Announcements -->
+        <section id="announcements">
+            <h2 class="section-title">Latest Announcements</h2>
+
+            <article class="notice">
+                <h3>📢 Examination Notice</h3>
+                <p>Students are requested to check the examination timetable.</p>
+            </article>
+
+            <article class="notice">
+                <h3>📢 Assignment Submission</h3>
+                <p>Submit all pending assignments before the announced deadline.</p>
+            </article>
+
+            <article class="notice">
+                <h3>📢 College Events</h3>
+                <p>Registrations are open for upcoming college activities.</p>
+            </article>
+        </section>
+
+        <!-- Student Query Form -->
+        <section id="query">
+            <h2 class="section-title">Submit a Student Query</h2>
+
+            <div class="form-box">
+                <form id="queryForm">
+
+                    <div class="form-group">
+                        <label for="studentName">Full Name</label>
+                        <input type="text" id="studentName"
+                               placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentEmail">Email Address</label>
+                        <input type="email" id="studentEmail"
+                               placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="queryType">Query Category</label>
+                        <select id="queryType" required>
+                            <option value="">Select a category</option>
+                            <option>Academic</option>
+                            <option>Examination</option>
+                            <option>Fees</option>
+                            <option>Technical Support</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="queryText">Describe Your Query</label>
+                        <textarea id="queryText" rows="4"
+                                  placeholder="Write your query here..."
+                                  required minlength="10"></textarea>
+                    </div>
+
+                    <button type="submit">Submit Query</button>
+
+                    <div id="queryMessage" class="message"
+                         role="status" aria-live="polite"></div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- Feedback Form -->
+        <section id="feedback">
+            <h2 class="section-title">Share Your Feedback</h2>
+
+            <div class="form-box">
+                <form id="feedbackForm">
+
+                    <div class="form-group">
+                        <label for="rating">Rate Your Portal Experience</label>
+                        <select id="rating" required>
+                            <option value="">Choose a rating</option>
+                            <option>Excellent</option>
+                            <option>Good</option>
+                            <option>Average</option>
+                            <option>Poor</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Your Suggestions</label>
+                        <textarea id="comments" rows="4"
+                                  placeholder="Share your suggestions..."
+                                  required minlength="5"></textarea>
+                    </div>
+
+                    <button type="submit">Send Feedback</button>
+
+                    <div id="feedbackMessage" class="message"
+                         role="status" aria-live="polite"></div>
+
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>StudentConnect College Portal</strong></p>
+        <p>Making Student Life Easier and Smarter.</p>
+        <p>© 2026 All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript for Interactive Feedback -->
+    <script>
+
+        function showMessage(message) {
+            const box = document.getElementById("generalMessage");
+            box.textContent = message;
+            box.classList.add("show");
+        }
+
+        // Student Query Form
+        document.getElementById("queryForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            document.getElementById("queryMessage").textContent =
+                "Your query has been submitted successfully!";
+
+            document.getElementById("queryMessage").classList.add("show");
+
+            this.reset();
+        });
+
+        // Feedback Form
+        document.getElementById("feedbackForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            document.getElementById("feedbackMessage").textContent =
+                "Thank you! Your feedback has been received.";
+
+            document.getElementById("feedbackMessage").classList.add("show");
+
+            this.reset();
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile</title>
+
+    <style>
+        /* Element Selector */
+        body {
+            background-color: #f5efff;
+            font-family: Arial, sans-serif;
+            color: #51445f;
+            margin: 0;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #7952a3;
+            text-align: center;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Class Selector */
+        .profile-card {
+            background-color: white;
+            max-width: 650px;
+            margin: 25px auto;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px #d9c9ed;
+        }
+
+        .highlight {
+            color: #d65c9e;
+            font-weight: bold;
+        }
+
+        .tag {
+            display: inline-block;
+            background-color: #eee2ff;
+            color: #7041a6;
+            padding: 8px 14px;
+            border-radius: 20px;
+            margin: 5px;
+        }
+
+        /* ID Selector */
+        #student-name {
+            color: #a34e91;
+            font-size: 30px;
+            text-align: center;
+        }
+
+        /* Attribute Selector */
+        input[type="email"] {
+            border: 2px solid #c6a5e8;
+            padding: 10px;
+            border-radius: 8px;
+            width: 90%;
+        }
+
+        a[target="_blank"] {
+            color: #c05a9b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Combined Selector */
+        .profile-card h2 {
+            color: #7952a3;
+            border-bottom: 2px solid #eadcf9;
+            padding-bottom: 8px;
+        }
+
+        .profile-card .details p {
+            margin: 8px 0;
+        }
+
+        /* Specificity Demonstration */
+        p {
+            color: #777;
+        }
+
+        .specificity-box .demo {
+            color: #e05b91;
+        }
+
+        #specificity-result {
+            color: #7041a6;
+        }
+
+        /* Inheritance Demonstration */
+        .parent-box {
+            color: #7952a3;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            background-color: #f3eaff;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .parent-box p {
+            color: inherit;
+            font-family: inherit;
+            font-size: inherit;
+        }
+
+        button {
+            background-color: #a477cf;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Student Profile</h1>
+
+    <div class="profile-card">
+
+        <h2 id="student-name">Hargun</h2>
+
+        <p style="text-align: center; color: #d65c9e;">
+            Computer Science Engineering Student
+        </p>
+
+        <h2>About Me</h2>
+        <p>
+            Hello! I am a student who enjoys learning new technologies,
+            programming and exploring creative ideas.
+        </p>
+
+        <h2>Personal Details</h2>
+
+        <div class="details">
+            <p><span class="highlight">Name:</span> Hargun</p>
+            <p><span class="highlight">Course:</span> B.Tech CSE</p>
+            <p><span class="highlight">Year:</span> First Year</p>
+            <p><span class="highlight">College:</span> Chitkara University</p>
+        </div>
+
+        <h2>My Skills</h2>
+
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">C Programming</span>
+        <span class="tag">Problem Solving</span>
+
+        <h2>Contact Information</h2>
+
+        <p>Email Address:</p>
+        <input type="email" placeholder="Enter your email">
+
+        <p>
+            Visit:
+            <a href="https://www.chitkara.edu.in/" target="_blank">
+                My College Website
+            </a>
+        </p>
+
+        <h2>CSS Specificity</h2>
+
+        <div class="specificity-box">
+            <p class="demo" id="specificity-result">
+                This text demonstrates CSS specificity. The ID selector
+                wins over the class and element selectors.
+            </p>
+        </div>
+
+        <h2>CSS Inheritance</h2>
+
+        <div class="parent-box">
+            This is the parent element.
+            <p>
+                This is the child paragraph. It inherits the color,
+                font family and font size from its parent.
+            </p>
+        </div>
+
+        <br>
+        <button>View Profile</button>
+
+    </div>
+
+</body>
+</html>

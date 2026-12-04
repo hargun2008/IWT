@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eee9ff, #dcd2f7);
+            color: #292443;
+            padding: 30px 15px;
+        }
+
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #29204f, #7155a8);
+            color: white;
+            padding: 30px;
+            border-radius: 15px 15px 0 0;
+        }
+
+        header h1 {
+            margin-bottom: 10px;
+        }
+
+        .form-container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 8px 25px rgba(40, 25, 80, 0.15);
+        }
+
+        h2 {
+            color: #60478f;
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e5dcf8;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="date"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cfc4e8;
+            border-radius: 7px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #7658ad;
+            box-shadow: 0 0 5px #c4b1ed;
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .options label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: #60478f;
+            color: white;
+        }
+
+        .reset-btn {
+            background: #e8e1f5;
+            color: #392b61;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #6b6080;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Registration Portal</h1>
+        <p>College Admission and Enrollment Form</p>
+    </header>
+
+    <div class="form-container">
+
+        <form action="#" method="post">
+
+            <!-- Personal Information -->
+            <h2>Personal Information</h2>
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="example@gmail.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Mobile Number</label>
+                <input type="tel" id="phone" name="phone"
+                       placeholder="Enter mobile number">
+            </div>
+
+            <div class="form-group">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob" name="dob" required>
+            </div>
+
+            <!-- Account Details -->
+            <h2>Account Details</h2>
+
+            <div class="form-group">
+                <label for="password">Create Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Create a password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm">Confirm Password</label>
+                <input type="password" id="confirm" name="confirm"
+                       placeholder="Confirm your password" required>
+            </div>
+
+            <!-- Gender -->
+            <h2>Gender</h2>
+
+            <div class="form-group">
+                <div class="options">
+                    <label>
+                        <input type="radio" name="gender" value="male">
+                        Male
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender" value="female">
+                        Female
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender" value="other">
+                        Other
+                    </label>
+                </div>
+            </div>
+
+            <!-- Course Selection -->
+            <h2>Academic Information</h2>
+
+            <div class="form-group">
+                <label for="course">Select Course</label>
+                <select id="course" name="course" required>
+                    <option value="">-- Choose a Course --</option>
+                    <option value="btech">B.Tech Computer Science</option>
+                    <option value="bca">Bachelor of Computer Applications</option>
+                    <option value="bba">Bachelor of Business Administration</option>
+                    <option value="bcom">Bachelor of Commerce</option>
+                    <option value="design">Bachelor of Design</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="year">Select Academic Year</label>
+                <select id="year" name="year">
+                    <option value="">-- Select Year --</option>
+                    <option value="first">First Year</option>
+                    <option value="second">Second Year</option>
+                    <option value="third">Third Year</option>
+                    <option value="fourth">Fourth Year</option>
+                </select>
+            </div>
+
+            <!-- Interests -->
+            <h2>Areas of Interest</h2>
+
+            <div class="form-group">
+                <div class="options">
+                    <label>
+                        <input type="checkbox" name="interest" value="coding">
+                        Coding
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interest" value="sports">
+                        Sports
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interest" value="music">
+                        Music
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="interest" value="design">
+                        Designing
+                    </label>
+                </div>
+            </div>
+
+            <!-- Address -->
+            <h2>Address Details</h2>
+
+            <div class="form-group">
+                <label for="address">Residential Address</label>
+                <textarea id="address" name="address" rows="4"
+                          placeholder="Enter your complete address"></textarea>
+            </div>
+
+            <!-- Buttons -->
+            <div class="buttons">
+                <button type="submit" class="submit-btn">
+                    Submit Registration
+                </button>
+
+                <button type="reset" class="reset-btn">
+                    Reset Form
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Student Registration Portal | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
