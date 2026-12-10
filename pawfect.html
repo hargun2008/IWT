@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pawfect | Find Your Forever Friend</title>
+
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #FFF9F2;
+    --pink: #F7DDE1;
+    --rose: #D88E9C;
+    --brown: #49352F;
+    --lavender: #E8E1F5;
+    --peach: #F8E6D7;
+    --green: #E1EBDD;
+    --text: #57443D;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+section {
+    padding: 85px 0;
+}
+
+.section-tag {
+    color: var(--rose);
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: clamp(32px, 5vw, 45px);
+    margin: 12px 0;
+    color: var(--brown);
+}
+
+.section-description {
+    color: #8C7770;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: auto;
+}
+
+.btn-paw {
+    background: var(--rose);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    font-weight: 700;
+    transition: .3s;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.btn-paw:hover {
+    background: var(--brown);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.btn-outline-paw {
+    border: 1px solid var(--rose);
+    color: var(--rose);
+    border-radius: 30px;
+    padding: 12px 23px;
+    font-weight: 700;
+    transition: .3s;
+    display: inline-block;
+}
+
+.btn-outline-paw:hover {
+    background: var(--rose);
+    color: white;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: rgba(255,249,242,.96);
+    border-bottom: 1px solid #F1E8E0;
+}
+
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: var(--brown) !important;
+}
+
+.navbar-brand span {
+    color: var(--rose);
+}
+
+.navbar-brand small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.nav-link {
+    color: var(--brown) !important;
+    font-weight: 700;
+    font-size: 13px;
+    margin: 0 7px;
+}
+
+.nav-link:hover {
+    color: var(--rose) !important;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg, #FFF9F2, #F9E9E7, #F0EAF8);
+    padding: 75px 0 90px;
+    overflow: hidden;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 6vw, 75px);
+    line-height: 1.12;
+    color: var(--brown);
+}
+
+.hero h1 span {
+    color: var(--rose);
+    font-style: italic;
+}
+
+.hero p {
+    color: #826F67;
+    line-height: 1.9;
+    margin: 23px 0;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+    border-radius: 45% 45% 25px 25px;
+    border: 10px solid white;
+    box-shadow: 0 20px 55px #B68B8B30;
+}
+
+.floating-note {
+    position: absolute;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 18px;
+    bottom: 20px;
+    left: -20px;
+    box-shadow: 0 8px 25px #49352F18;
+    font-weight: 700;
+}
+
+/* INTRO STRIP */
+
+.intro-strip {
+    background: var(--pink);
+    padding: 18px;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--brown);
+}
+
+/* ABOUT */
+
+.about-img {
+    height: 400px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 30px;
+}
+
+.about-text {
+    line-height: 1.9;
+    color: #88756E;
+}
+
+.about-feature {
+    background: white;
+    padding: 18px;
+    border-radius: 17px;
+    height: 100%;
+}
+
+.about-feature i {
+    color: var(--rose);
+    font-size: 25px;
+}
+
+/* PET CARDS */
+
+.pet-section {
+    background: #F9F0ED;
+}
+
+.pet-card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 10px 30px #49352F0D;
+    transition: .3s;
+}
+
+.pet-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 35px #49352F18;
+}
+
+.pet-card img {
+    height: 245px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.pet-info {
+    padding: 23px;
+}
+
+.pet-info h3 {
+    font-size: 23px;
+    color: var(--brown);
+}
+
+.pet-info p {
+    color: #8C7770;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.pet-label {
+    display: inline-block;
+    background: var(--pink);
+    color: var(--brown);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+/* PURE CSS INTERACTIVE PET SLIDE OVERLAY (:target) */
+
+.pet-slide-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(73, 53, 47, 0.72);
+    backdrop-filter: blur(5px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.pet-slide-overlay:target {
+    opacity: 1;
+    visibility: visible;
+}
+
+.pet-slide-backdrop {
+    position: absolute;
+    inset: 0;
+    cursor: default;
+}
+
+.pet-slide-card {
+    position: relative;
+    z-index: 2;
+    background: var(--cream);
+    max-width: 940px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+    transform: translateX(45px) scale(0.97);
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pet-slide-overlay:target .pet-slide-card {
+    transform: translateX(0) scale(1);
+}
+
+.pet-slide-img {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    object-fit: cover;
+}
+
+.pet-slide-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    color: var(--brown);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    z-index: 5;
+    transition: .25s;
+}
+
+.pet-slide-close:hover {
+    background: var(--rose);
+    color: white;
+    transform: rotate(90deg);
+}
+
+.pet-detail-box {
+    background: white;
+    border-radius: 16px;
+    padding: 13px 15px;
+    border: 1px solid #F1E7E2;
+    height: 100%;
+}
+
+.pet-detail-box small {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--rose);
+    margin-bottom: 4px;
+}
+
+.pet-detail-box span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--brown);
+    line-height: 1.5;
+    display: block;
+}
+
+.pet-slide-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #EFE4DF;
+    padding-top: 15px;
+    margin-top: 18px;
+}
+
+.pet-slide-nav a {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brown);
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: var(--pink);
+    transition: .25s;
+}
+
+.pet-slide-nav a:hover {
+    background: var(--rose);
+    color: white;
+}
+
+/* PURE CSS BOOTSTRAP MODAL (:target — NO JAVASCRIPT) */
+
+.modal.css-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    inset: 0;
+    z-index: 2050;
+    background: rgba(73, 53, 47, 0.72);
+    backdrop-filter: blur(5px);
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal.css-modal:target {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal.css-modal .modal-backdrop-link {
+    position: absolute;
+    inset: 0;
+    cursor: default;
+}
+
+.modal.css-modal .modal-dialog {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 480px;
+    margin: 0;
+    transform: translateY(-20px) scale(0.96);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal.css-modal:target .modal-dialog {
+    transform: translateY(0) scale(1);
+}
+
+.modal.css-modal .modal-content {
+    border-radius: 28px;
+    padding: 30px 25px;
+    background: var(--cream);
+    border: none;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* PURE CSS CONFIRMATION BANNER FOR CONTACT FORM */
+
+.css-success-banner {
+    display: none;
+    background: var(--green);
+    border: 2px solid #B7D1AE;
+    border-radius: 20px;
+    padding: 25px;
+    text-align: center;
+    margin-top: 25px;
+    animation: fadeSlideUp 0.4s ease;
+}
+
+.css-success-banner:target {
+    display: block;
+}
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ADOPTION PROCESS */
+
+.process-card {
+    background: white;
+    border-radius: 22px;
+    padding: 30px 20px;
+    text-align: center;
+    height: 100%;
+    border: 1px solid #F2EAE5;
+}
+
+.process-icon {
+    width: 65px;
+    height: 65px;
+    background: var(--lavender);
+    color: var(--brown);
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    font-size: 27px;
+    margin: 0 auto 20px;
+}
+
+.process-card:nth-child(2) .process-icon {
+    background: var(--pink);
+}
+
+.process-card:nth-child(3) .process-icon {
+    background: var(--peach);
+}
+
+.process-card:nth-child(4) .process-icon {
+    background: var(--green);
+}
+
+.process-card p {
+    color: #8C7770;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CARE */
+
+.care-section {
+    background: #F0ECF7;
+}
+
+.care-card {
+    background: white;
+    padding: 28px;
+    border-radius: 22px;
+    height: 100%;
+    transition: .3s;
+}
+
+.care-card:hover {
+    transform: translateY(-6px);
+}
+
+.care-card i {
+    font-size: 34px;
+    color: var(--rose);
+}
+
+.care-card h3 {
+    margin: 15px 0 10px;
+    font-size: 23px;
+}
+
+.care-card p {
+    font-size: 13px;
+    color: #8C7770;
+    line-height: 1.8;
+}
+
+/* GALLERY */
+
+.gallery-section {
+    background: var(--cream);
+}
+
+.gallery-img {
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    border-radius: 22px;
+    transition: .3s;
+}
+
+.gallery-img:hover {
+    transform: scale(1.03);
+}
+
+/* TESTIMONIAL */
+
+.testimonial {
+    background: var(--pink);
+    border-radius: 28px;
+    padding: 45px;
+    text-align: center;
+}
+
+.testimonial .quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    line-height: 1.6;
+    color: var(--brown);
+}
+
+.stars {
+    color: #D6A33D;
+    letter-spacing: 5px;
+}
+
+/* ADOPTION FORM */
+
+.adoption-section {
+    background: linear-gradient(120deg, #F8E8E6, #EEE8F6);
+}
+
+.form-box {
+    background: white;
+    padding: 38px;
+    border-radius: 28px;
+    box-shadow: 0 15px 40px #49352F10;
+}
+
+.form-label {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--brown);
+}
+
+.form-control, .form-select {
+    padding: 13px;
+    border: 1px solid #EADFE0;
+    border-radius: 12px;
+    background: #FFFCFA;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 .2rem #D88E9C20;
+}
+
+/* CONTACT */
+
+.contact-card {
+    background: var(--brown);
+    color: white;
+    border-radius: 25px;
+    padding: 35px;
+    height: 100%;
+}
+
+.contact-card p {
+    color: #E8DAD3;
+    line-height: 1.9;
+}
+
+.contact-card i {
+    color: #F3C9D1;
+    margin-right: 10px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #3E302D;
+    color: white;
+    padding: 55px 0 20px;
+}
+
+.footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+}
+
+.footer-brand span {
+    color: #EBAFBD;
+}
+
+footer p, footer li {
+    color: #D5C7C1;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+}
+
+footer a {
+    color: #D5C7C1;
+}
+
+footer a:hover {
+    color: white;
+}
+
+.social-icons a {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: #594541;
+    border-radius: 50%;
+    margin-right: 7px;
+    color: white;
+}
+
+.copyright {
+    border-top: 1px solid #65514B;
+    padding-top: 20px;
+    margin-top: 30px;
+    text-align: center;
+    color: #D5C7C1;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+    section {
+        padding: 60px 0;
+    }
+
+    .hero {
+        padding: 55px 0;
+    }
+
+    .hero-image img {
+        height: 330px;
+        margin-top: 35px;
+    }
+
+    .floating-note {
+        left: 5px;
+    }
+
+    .about-img {
+        height: 300px;
+        margin-bottom: 25px;
+    }
+
+    .form-box {
+        padding: 23px;
+    }
+
+    .testimonial {
+        padding: 28px 20px;
+    }
+
+    .testimonial .quote {
+        font-size: 20px;
+    }
+
+    .pet-slide-img {
+        min-height: 240px;
+        max-height: 270px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container">
+
+<a class="navbar-brand" href="#home">
+    Paw<span>fect</span>
+    <small>PAWS · LOVE · HOME</small>
+</a>
+
+<button class="navbar-toggler" type="button"
+data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+aria-controls="mainNavbar" aria-expanded="false"
+aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="mainNavbar">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#pets">Meet Pets</a></li>
+<li class="nav-item"><a class="nav-link" href="#adoption">Adoption</a></li>
+<li class="nav-item"><a class="nav-link" href="#care">Pet Care</a></li>
+<li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+<li class="nav-item ms-lg-2">
+<a href="#adoption-form" class="btn btn-paw">Adopt a Pet ♡</a>
+</li>
+
+</ul>
+</div>
+</div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container">
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+<span class="section-tag">♡ EVERY PET DESERVES LOVE</span>
+
+<h1 class="mt-3">
+Find your<br>
+<span>forever friend.</span>
+</h1>
+
+<p>
+Some friendships have four paws, a wagging tail and
+a heart full of unconditional love. Meet adorable pets
+waiting for a loving family and discover the joy of adoption.
+</p>
+
+<a href="#pets" class="btn btn-paw me-2">
+Meet Our Pets <i class="bi bi-arrow-right"></i>
+</a>
+
+<a href="#about" class="btn btn-outline-paw">
+Our Story
+</a>
+
+<div class="mt-4 small">
+<i class="bi bi-heart-fill" style="color:#D88E9C"></i>
+&nbsp; Little paws, endless love.
+</div>
+</div>
+
+<div class="col-lg-6">
+<div class="hero-image">
+<img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1100&q=85"
+alt="Adorable happy dog">
+<div class="floating-note">
+🐾 Your new best friend is waiting!
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- STRIP -->
+<div class="intro-strip">
+🐶 ADOPT &nbsp; ♡ &nbsp; LOVE &nbsp; ♡ &nbsp;
+CARE &nbsp; ♡ &nbsp; REPEAT &nbsp; ♡ &nbsp;
+MAKE A DIFFERENCE 🐱
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+<div class="row align-items-center g-5">
+
+<div class="col-lg-6">
+<img class="about-img"
+src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=1000&q=85"
+alt="Person spending time with a dog">
+</div>
+
+<div class="col-lg-6">
+<span class="section-tag">A LITTLE ABOUT US</span>
+<h2 class="section-title">A home filled with paws and happiness.</h2>
+
+<p class="about-text">
+Welcome to Pawfect, a little corner of the internet
+created for animal lovers. We believe every animal
+deserves kindness, care, safety and a loving home.
+</p>
+
+<p class="about-text">
+Our aim is to connect caring families with pets looking
+for adoption, while sharing helpful information about
+responsible pet ownership and everyday animal care.
+</p>
+
+<div class="row g-3 mt-2">
+
+<div class="col-6">
+<div class="about-feature">
+<i class="bi bi-heart-fill"></i>
+<h6 class="mt-2 fw-bold">Adopt with Love</h6>
+<small>Give a pet a loving home.</small>
+</div>
+</div>
+
+<div class="col-6">
+<div class="about-feature">
+<i class="bi bi-shield-heart"></i>
+<h6 class="mt-2 fw-bold">Care with Kindness</h6>
+<small>Learn responsible pet care.</small>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PETS -->
+<section class="pet-section" id="pets">
+<div class="container">
+
+<div class="text-center mb-5">
+<span class="section-tag">MEET YOUR NEW BEST FRIEND</span>
+<h2 class="section-title">Little faces, big personalities.</h2>
+<p class="section-description">
+Click on any pet below to slide open their full profile, including age, diet, home environment, and care notes.
+</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-6 col-lg-3">
+<div class="pet-card">
+<img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=700&q=85" alt="Golden retriever dog">
+<div class="pet-info">
+<span class="pet-label">DOG · 2 YEARS OLD</span>
+<h3>Charlie 🐶</h3>
+<p>Playful, affectionate and always ready for a walk or a cuddle.</p>
+<a href="#slide-charlie" class="btn btn-paw w-100">Meet Charlie</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="pet-card">
+<img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=700&q=85" alt="Cute grey cat">
+<div class="pet-info">
+<span class="pet-label">CAT · 1.5 YEARS OLD</span>
+<h3>Luna 🐱</h3>
+<p>A curious little explorer who loves cosy corners and attention.</p>
+<a href="#slide-luna" class="btn btn-paw w-100">Meet Luna</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="pet-card">
+<img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=700&q=85" alt="Cute rabbit">
+<div class="pet-info">
+<span class="pet-label">RABBIT · 1 YEAR OLD</span>
+<h3>Oreo 🐰</h3>
+<p>A sweet little bunny who enjoys gentle attention and a safe space.</p>
+<a href="#slide-oreo" class="btn btn-paw w-100">Meet Oreo</a>
+</div>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="pet-card">
+<img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=85" alt="Two playful dogs">
+<div class="pet-info">
+<span class="pet-label">DOG · 3 YEARS OLD</span>
+<h3>Buddy 🐕</h3>
+<p>An energetic companion who loves outdoor adventures and playtime.</p>
+<a href="#slide-buddy" class="btn btn-paw w-100">Meet Buddy</a>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ========================================================= -->
+<!-- PURE CSS DETAILED PET SLIDES (NO JAVASCRIPT REQUIRED)     -->
+<!-- ========================================================= -->
+
+<!-- SLIDE 1: CHARLIE -->
+<div class="pet-slide-overlay" id="slide-charlie">
+    <a href="#pets" class="pet-slide-backdrop" aria-label="Close slide"></a>
+    <div class="pet-slide-card">
+        <a href="#pets" class="pet-slide-close" aria-label="Close">&times;</a>
+        <div class="row g-0">
+            <div class="col-lg-5">
+                <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=900&q=85"
+                     alt="Charlie Golden Retriever" class="pet-slide-img">
+            </div>
+            <div class="col-lg-7 p-4 p-md-5">
+                <span class="pet-label">GOLDEN RETRIEVER · MALE</span>
+                <h2 style="color: var(--brown);">Charlie 🐶</h2>
+                <p style="color: #8C7770; font-size: 14px; line-height: 1.7;">
+                    Charlie is a sunshine-hearted Golden Retriever who greets everyone with a full-body tail wag.
+                    He is house-trained, gentle with children, and thrives on companionship.
+                </p>
+
+                <div class="row g-2 mt-2">
+                    <div class="col-6">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-calendar-heart"></i> Age & Weight</small>
+                            <span>2 Years Old · 28 kg</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-shield-check"></i> Health Status</small>
+                            <span>Vaccinated, Dewormed & Neutered</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-house-heart"></i> Ideal Environment</small>
+                            <span>A spacious home or apartment with access to daily 45-minute walks and park playtime. Great with kids and other friendly dogs.</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-bowl-rice"></i> Diet & Favourite Food</small>
+                            <span>High-protein dry kibble mixed with boiled chicken, pumpkin, and carrots twice a day. Loves crunchy peanut butter biscuits.</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-stars"></i> Important Care Notes</small>
+                            <span>Needs brushing 3 times a week to manage shedding and loves mental enrichment toys like puzzle feeders.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <a href="#adoption-form" class="btn btn-paw">Adopt Charlie ♡</a>
+                    <a href="#pets" class="btn btn-outline-paw">Back to Pets</a>
+                </div>
+
+                <div class="pet-slide-nav">
+                    <a href="#slide-buddy"><i class="bi bi-arrow-left"></i> Prev: Buddy</a>
+                    <a href="#slide-luna">Next: Luna <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 2: LUNA -->
+<div class="pet-slide-overlay" id="slide-luna">
+    <a href="#pets" class="pet-slide-backdrop" aria-label="Close slide"></a>
+    <div class="pet-slide-card">
+        <a href="#pets" class="pet-slide-close" aria-label="Close">&times;</a>
+        <div class="row g-0">
+            <div class="col-lg-5">
+                <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&w=900&q=85"
+                     alt="Luna Tabby Cat" class="pet-slide-img">
+            </div>
+            <div class="col-lg-7 p-4 p-md-5">
+                <span class="pet-label">DOMESTIC SHORTHAIR · FEMALE</span>
+                <h2 style="color: var(--brown);">Luna 🐱</h2>
+                <p style="color: #8C7770; font-size: 14px; line-height: 1.7;">
+                    Luna is an affectionate, soft-purring tabby who enjoys sunbathing on windowsills and
+                    curling up beside you during quiet evenings. Fully litter-trained and polite.
+                </p>
+
+                <div class="row g-2 mt-2">
+                    <div class="col-6">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-calendar-heart"></i> Age & Weight</small>
+                            <span>1.5 Years Old · 4.2 kg</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-shield-check"></i> Health Status</small>
+                            <span>Vaccinated, Microchipped & Spayed</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-house-heart"></i> Ideal Environment</small>
+                            <span>A calm, indoor apartment or quiet home with secure mesh windows, a tall scratching post, and a cosy elevated perch.</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-bowl-rice"></i> Diet & Favourite Food</small>
+                            <span>Grain-free wet tuna & salmon pouches paired with indoor-formula dry kibble and a fresh water fountain.</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-stars"></i> Important Care Notes</small>
+                            <span>Prefers peaceful households without loud noises; 15 minutes of feather-wand play before bedtime keeps her happy.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <a href="#adoption-form" class="btn btn-paw">Adopt Luna ♡</a>
+                    <a href="#pets" class="btn btn-outline-paw">Back to Pets</a>
+                </div>
+
+                <div class="pet-slide-nav">
+                    <a href="#slide-charlie"><i class="bi bi-arrow-left"></i> Prev: Charlie</a>
+                    <a href="#slide-oreo">Next: Oreo <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 3: OREO -->
+<div class="pet-slide-overlay" id="slide-oreo">
+    <a href="#pets" class="pet-slide-backdrop" aria-label="Close slide"></a>
+    <div class="pet-slide-card">
+        <a href="#pets" class="pet-slide-close" aria-label="Close">&times;</a>
+        <div class="row g-0">
+            <div class="col-lg-5">
+                <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?auto=format&fit=crop&w=900&q=85"
+                     alt="Oreo Bunny" class="pet-slide-img">
+            </div>
+            <div class="col-lg-7 p-4 p-md-5">
+                <span class="pet-label">DUTCH RABBIT · MALE</span>
+                <h2 style="color: var(--brown);">Oreo 🐰</h2>
+                <p style="color: #8C7770; font-size: 14px; line-height: 1.7;">
+                    Oreo is a gentle, curious bunny who loves soft head rubs and doing happy little binky jumps
+                    when exploring a safe, bunny-proofed room.
+                </p>
+
+                <div class="row g-2 mt-2">
+                    <div class="col-6">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-calendar-heart"></i> Age & Weight</small>
+                            <span>1 Year Old · 1.8 kg</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-shield-check"></i> Health Status</small>
+                            <span>Vet-Checked, Healthy Teeth & Neutered</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-house-heart"></i> Ideal Environment</small>
+                            <span>An indoor exercise pen (not a small cage) with soft fleece flooring, hiding tunnels, and covered electrical wires.</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-bowl-rice"></i> Diet & Favourite Food</small>
+                            <span>80% unlimited fresh Timothy hay, daily leafy greens (coriander, romaine, bok choy), and a small spoon of timothy pellets.</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-stars"></i> Important Care Notes</small>
+                            <span>Litter-box trained with paper pellets; needs apple-wood chew sticks to keep his continuously growing teeth healthy.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <a href="#adoption-form" class="btn btn-paw">Adopt Oreo ♡</a>
+                    <a href="#pets" class="btn btn-outline-paw">Back to Pets</a>
+                </div>
+
+                <div class="pet-slide-nav">
+                    <a href="#slide-luna"><i class="bi bi-arrow-left"></i> Prev: Luna</a>
+                    <a href="#slide-buddy">Next: Buddy <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 4: BUDDY -->
+<div class="pet-slide-overlay" id="slide-buddy">
+    <a href="#pets" class="pet-slide-backdrop" aria-label="Close slide"></a>
+    <div class="pet-slide-card">
+        <a href="#pets" class="pet-slide-close" aria-label="Close">&times;</a>
+        <div class="row g-0">
+            <div class="col-lg-5">
+                <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=85"
+                     alt="Buddy Active Dog" class="pet-slide-img">
+            </div>
+            <div class="col-lg-7 p-4 p-md-5">
+                <span class="pet-label">BEAGLE MIX · MALE</span>
+                <h2 style="color: var(--brown);">Buddy 🐕</h2>
+                <p style="color: #8C7770; font-size: 14px; line-height: 1.7;">
+                    Buddy is an energetic, intelligent explorer who loves morning jogs, games of fetch,
+                    and making canine friends at the local park.
+                </p>
+
+                <div class="row g-2 mt-2">
+                    <div class="col-6">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-calendar-heart"></i> Age & Weight</small>
+                            <span>3 Years Old · 15 kg</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-shield-check"></i> Health Status</small>
+                            <span>Fully Vaccinated, Tick-Protected & Neutered</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-house-heart"></i> Ideal Environment</small>
+                            <span>An active family or individual who enjoys outdoor runs, hiking, or fenced-yard playtime. Thrives with another playful dog.</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-bowl-rice"></i> Diet & Favourite Food</small>
+                            <span>Measured portions of active-adult kibble with boiled eggs and sweet potatoes; loves sliced apples and training treats.</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="pet-detail-box">
+                            <small><i class="bi bi-stars"></i> Important Care Notes</small>
+                            <span>Already knows "sit", "stay", and "paw". Requires secure leash walks as he loves following interesting scents!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <a href="#adoption-form" class="btn btn-paw">Adopt Buddy ♡</a>
+                    <a href="#pets" class="btn btn-outline-paw">Back to Pets</a>
+                </div>
+
+                <div class="pet-slide-nav">
+                    <a href="#slide-oreo"><i class="bi bi-arrow-left"></i> Prev: Oreo</a>
+                    <a href="#slide-charlie">Next: Charlie <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ADOPTION PROCESS -->
+<section id="adoption">
+<div class="container">
+
+<div class="text-center mb-5">
+<span class="section-tag">HOW ADOPTION WORKS</span>
+<h2 class="section-title">Four little steps to a big friendship.</h2>
+<p class="section-description">
+A responsible adoption process helps create a happy,
+safe and lasting bond between pets and families.
+</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-6 col-lg-3">
+<div class="process-card">
+<div class="process-icon"><i class="bi bi-search-heart"></i></div>
+<h3>01. Explore</h3>
+<p>Browse pet profiles and learn about their personalities and needs.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="process-card">
+<div class="process-icon"><i class="bi bi-chat-heart"></i></div>
+<h3>02. Connect</h3>
+<p>Contact a responsible shelter or adoption organisation.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="process-card">
+<div class="process-icon"><i class="bi bi-clipboard2-heart"></i></div>
+<h3>03. Apply</h3>
+<p>Complete the adoption enquiry and discuss your suitability.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-3">
+<div class="process-card">
+<div class="process-icon"><i class="bi bi-house-heart"></i></div>
+<h3>04. Welcome Home</h3>
+<p>Prepare a safe environment and welcome your new companion.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- PET CARE -->
+<section class="care-section" id="care">
+<div class="container">
+
+<div class="text-center mb-5">
+<span class="section-tag">A HAPPY PET IS A HEALTHY PET</span>
+<h2 class="section-title">Your little pet-care guide.</h2>
+<p class="section-description">
+A few important areas to learn about when caring for
+your furry or feathered companion.
+</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-md-6 col-lg-4">
+<div class="care-card">
+<i class="bi bi-cup-hot"></i>
+<h3>Healthy Nutrition</h3>
+<p>Choose suitable food for your pet's species, age and individual needs. Always provide fresh water.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4">
+<div class="care-card">
+<i class="bi bi-heart-pulse"></i>
+<h3>Regular Checkups</h3>
+<p>Consult a qualified veterinarian about vaccinations, preventive care and health concerns.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4">
+<div class="care-card">
+<i class="bi bi-balloon-heart"></i>
+<h3>Love & Attention</h3>
+<p>Spend quality time with your pet and understand its behaviour, comfort and emotional needs.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4">
+<div class="care-card">
+<i class="bi bi-brush"></i>
+<h3>Grooming</h3>
+<p>Learn suitable brushing, bathing and hygiene routines for your pet's specific coat and needs.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4">
+<div class="care-card">
+<i class="bi bi-house-heart"></i>
+<h3>Safe Environment</h3>
+<p>Provide a clean, comfortable and secure space where your pet can rest and feel protected.</p>
+</div>
+</div>
+
+<div class="col-md-6 col-lg-4">
+<div class="care-card">
+<i class="bi bi-emoji-smile"></i>
+<h3>Play & Exercise</h3>
+<p>Offer appropriate play, enrichment and activity suited to your pet's age and abilities.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+<div class="container">
+
+<div class="text-center mb-5">
+<span class="section-tag">THE PAWFECT GALLERY</span>
+<h2 class="section-title">A whole lot of cuteness.</h2>
+<p class="section-description">
+A collection of furry faces, happy moments and adorable memories.
+</p>
+</div>
+
+<div class="row g-3">
+
+<div class="col-6 col-md-4">
+<img class="gallery-img" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=700&q=85" alt="Cat">
+</div>
+
+<div class="col-6 col-md-4">
+<img class="gallery-img" src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=700&q=85" alt="Dog">
+</div>
+
+<div class="col-6 col-md-4">
+<img class="gallery-img" src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&w=700&q=85" alt="Funny cat">
+</div>
+
+<div class="col-6 col-md-4">
+<img class="gallery-img" src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=700&q=85" alt="Happy dog">
+</div>
+
+<div class="col-6 col-md-4">
+<img class="gallery-img" src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?auto=format&fit=crop&w=700&q=85" alt="Kitten">
+</div>
+
+<div class="col-6 col-md-4">
+<img class="gallery-img" src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=700&q=85" alt="Dogs playing">
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section>
+<div class="container">
+<div class="testimonial">
+
+<div class="stars">★★★★★</div>
+
+<p class="quote mt-3">
+"Until one has loved an animal, a part of one's soul remains unawakened."
+</p>
+
+<p class="mt-3 mb-0 fw-bold">— Anatole France</p>
+<small>Celebrating the beautiful bond between people and animals ♡</small>
+
+</div>
+</div>
+</section>
+
+<!-- ADOPTION ENQUIRY FORM -->
+<section class="adoption-section" id="adoption-form">
+<div class="container">
+
+<div class="text-center mb-5">
+<span class="section-tag">READY FOR A NEW BEST FRIEND?</span>
+<h2 class="section-title">Start your adoption enquiry.</h2>
+<p class="section-description">
+Tell us a little about yourself and the pet you are interested in.
+</p>
+</div>
+
+<div class="row justify-content-center">
+<div class="col-lg-9">
+
+<div class="form-box">
+
+<form action="#adoptionSuccessModal" method="get">
+
+<div class="row g-3">
+
+<div class="col-md-6">
+<label class="form-label" for="name">Your Full Name *</label>
+<input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label" for="email">Email Address *</label>
+<input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label" for="phone">Contact Number</label>
+<input type="tel" class="form-control" id="phone" placeholder="Enter your number">
+</div>
+
+<div class="col-md-6">
+<label class="form-label" for="city">City *</label>
+<input type="text" class="form-control" id="city" placeholder="Your city" required>
+</div>
+
+<div class="col-md-6">
+<label class="form-label" for="pet">Choose a Pet *</label>
+<select class="form-select" id="pet" required>
+<option value="">Select a pet</option>
+<option>Charlie - Dog</option>
+<option>Luna - Cat</option>
+<option>Oreo - Rabbit</option>
+<option>Buddy - Dog</option>
+<option>Other / Not sure yet</option>
+</select>
+</div>
+
+<div class="col-md-6">
+<label class="form-label" for="home">Living Situation *</label>
+<select class="form-select" id="home" required>
+<option value="">Select an option</option>
+<option>House</option>
+<option>Apartment</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="col-12">
+<label class="form-label" for="experience">Previous Pet Experience</label>
+<select class="form-select" id="experience">
+<option value="">Select an option</option>
+<option>Yes, I have had pets before</option>
+<option>No, this will be my first pet</option>
+<option>I currently have a pet</option>
+</select>
+</div>
+
+<div class="col-12">
+<label class="form-label" for="reason">Why would you like to adopt?</label>
+<textarea class="form-control" id="reason" rows="4" placeholder="Tell us about your interest in adoption..."></textarea>
+</div>
+
+<div class="col-12">
+<div class="form-check">
+<input class="form-check-input" type="checkbox" id="agreement" required>
+<label class="form-check-label small" for="agreement">
+I understand that adopting a pet is a long-term responsibility.
+</label>
+</div>
+</div>
+
+<div class="col-12 text-center mt-3">
+<button type="submit" class="btn btn-paw px-5">
+Submit Enquiry <i class="bi bi-heart-fill ms-2"></i>
+</button>
+</div>
+
+</div>
+</form>
+
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+
+<div class="text-center mb-5">
+<span class="section-tag">LET'S CONNECT</span>
+<h2 class="section-title">Have a question? Say hello!</h2>
+<p class="section-description">
+We would love to hear your ideas, questions and suggestions.
+</p>
+</div>
+
+<div class="row g-4">
+
+<div class="col-lg-5">
+<div class="contact-card">
+<h2 class="mb-3">Let's talk paws! 🐾</h2>
+
+<p>
+Whether you are interested in adoption, learning about
+pet care or sharing a suggestion, we would love to hear from you.
+</p>
+
+<p><i class="bi bi-envelope-heart"></i> hello@pawfect.example</p>
+<p><i class="bi bi-geo-alt-fill"></i> Your City, India</p>
+<p><i class="bi bi-clock-fill"></i> Monday – Saturday</p>
+
+<div class="mt-4">
+<a href="#home" class="btn btn-paw">Back to Home</a>
+</div>
+</div>
+</div>
+
+<div class="col-lg-7">
+<div class="form-box h-100">
+
+<form action="#contact-submitted" method="get">
+
+<div class="mb-3">
+<label class="form-label" for="contactName">Your Name</label>
+<input type="text" class="form-control" id="contactName" placeholder="Enter your name" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label" for="contactEmail">Your Email</label>
+<input type="email" class="form-control" id="contactEmail" placeholder="Enter your email" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label" for="contactMessage">Your Message</label>
+<textarea class="form-control" id="contactMessage" rows="5" placeholder="Write your message..." required></textarea>
+</div>
+
+<button type="submit" class="btn btn-paw">
+Send Message <i class="bi bi-send ms-2"></i>
+</button>
+
+</form>
+
+<!-- Pure CSS Confirmation Banner -->
+<div class="css-success-banner" id="contact-submitted">
+    <div style="font-size: 38px;">💌</div>
+    <h3 style="color: var(--brown); margin: 8px 0;">Your message has been sent! ♡</h3>
+    <p class="mb-3" style="font-size: 14px;">
+        Thank you for reaching out to Pawfect. We will get back to you soon!
+    </p>
+    <a href="#contact" class="btn btn-paw btn-sm">Done</a>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+
+<div class="row g-4">
+
+<div class="col-lg-4">
+<div class="footer-brand">Paw<span>fect</span> 🐾</div>
+<p class="mt-3">
+A little world created for animal lovers.
+Spreading kindness, encouraging responsible adoption
+and celebrating the love of pets.
+</p>
+
+<div class="social-icons mt-3">
+<a href="#contact" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+<a href="#contact" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+<a href="#contact" aria-label="Pinterest"><i class="bi bi-pinterest"></i></a>
+</div>
+</div>
+
+<div class="col-6 col-lg-2">
+<h5>Explore</h5>
+<ul class="mt-3">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About Us</a></li>
+<li><a href="#pets">Meet Pets</a></li>
+<li><a href="#gallery">Gallery</a></li>
+</ul>
+</div>
+
+<div class="col-6 col-lg-3">
+<h5>Pet Corner</h5>
+<ul class="mt-3">
+<li><a href="#adoption">Adoption Process</a></li>
+<li><a href="#care">Pet Care Guide</a></li>
+<li><a href="#adoption-form">Adoption Enquiry</a></li>
+</ul>
+</div>
+
+<div class="col-lg-3">
+<h5>Stay Connected</h5>
+<p class="mt-3">
+A little kindness can change a pet's whole world.
+</p>
+<a href="#contact" class="btn btn-paw">Contact Us ♡</a>
+</div>
+
+</div>
+
+<div class="copyright">
+© 2026 Pawfect. Made with ♡ for every furry friend.
+</div>
+
+</div>
+</footer>
+
+<!-- ========================================================= -->
+<!-- ADOPTION SUCCESS MODAL (BOOTSTRAP CLASSES + PURE CSS)     -->
+<!-- ========================================================= -->
+<div class="modal css-modal" id="adoptionSuccessModal" tabindex="-1" aria-labelledby="adoptionSuccessModalLabel">
+    <a href="#adoption-form" class="modal-backdrop-link" aria-label="Close modal"></a>
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-center">
+            <div class="modal-body">
+                <div style="font-size: 55px; color: #D88E9C;">🐾</div>
+                <h2 id="adoptionSuccessModalLabel" style="color: #49352F; margin: 12px 0;">
+                    Thank you for adopting our pet! ♡
+                </h2>
+                <p style="color: #8C7770; line-height: 1.8;">
+                    Your kindness means the world. A little paw is one step closer
+                    to finding a loving home!
+                </p>
+                <a href="#adoption-form" class="btn btn-paw px-5 mt-2">OK</a>
+            </div>
+        </div>
+    </div>
+</d
+</body>
+</html>
